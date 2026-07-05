@@ -21,7 +21,7 @@ class Head(nn.Module):
         B,T,C=x.shape
         k=self.key(x)
         q=self.query(x)
-        wei=q @ k.transpose(-2,-1) * C**-0.5
+        wei=q @ k.transpose(-2,-1) * (k.size(-1))**-0.5
         wei=wei.masked_fill(self.tril[:T,:T]==0,float('-inf'))
         wei=F.softmax(wei,dim=-1)
         v=self.value(x)
@@ -41,7 +41,7 @@ class bigramModel(nn.Module):
         tok_embed=self.token_embedding_table(idx)
         pos_embed=self.position_embedding_table(torch.arange(T,device=device))
         x=tok_embed + pos_embed
-        x=self.lm_head(x)
+        x=self.sa_head(x)
         logits=self.lm_head(x)
         if targets is None:
             loss=None
@@ -52,7 +52,7 @@ class bigramModel(nn.Module):
     def generate(self,idx,max_new_tokens):
         for _ in range(max_new_tokens):
             idx_cond=idx[:,-block_size:]
-            logits,loss=self(idx)
+            logits,loss=self(idx_cond)
             logits=logits[:,-1,:]
             probs=F.softmax(logits,dim=-1)
             idx_next=torch.multinomial(probs,num_samples=1)
@@ -68,7 +68,7 @@ idx=torch.zeros((1,1),dtype=torch.long)
 
 print("---"*10)
 def random():
-    return(decoder(m.generate(idx,max_new_tokens=100)[0].tolist()))
+    return(decoder(m.generate(idx,max_new_tokens=1000)[0].tolist()))
 
 
-random()
+print(random())

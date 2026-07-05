@@ -1,8 +1,8 @@
 import torch
 from config.tokenizer import getbatch, vocab_size,xb,yb
-from module.bigramModel import bigramModel,random
+from attention.single_head.biModel import bigramModel,random
 
-m=bigramModel(vocab_size)
+m=bigramModel()
 
 optimizer=torch.optim.AdamW(m.parameters(),lr=1e-3)
 batch_size=32
