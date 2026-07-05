@@ -2,8 +2,11 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 from config.tokenizer import vocab_size,xb,yb,decoder
-n_embed=32
-block_size=8
+n_embed=384
+n_head=6
+n_layer=6
+dropout_rate=0.2
+block_size=256
 device='cuda' if torch.cuda.is_available() else 'cpu'
 
 
@@ -13,11 +16,13 @@ class multi_headAttention(nn.Module):
     def __init__(self,num_heads,head_size):
         super().__init__()
         self.heads=nn.ModuleList([Head(head_size) for _ in range(num_heads)])
-        self.proj=nn.Linear(n_embed,n_embed)
+        self.proj=nn.Linear(num_heads*head_size,n_embed)
+        self.dropout=nn.Dropout(dropout_rate)
     
     def forward(self,x):
         out=torch.cat([h(x) for h in self.heads],dim=-1)
         out=self.proj(out)
+        out=self.dropout(out)
         return out
 
 
@@ -27,7 +32,8 @@ class feedforward(nn.Module):
         self.net=nn.Sequential( 
             nn.Linear(n_embed,4*n_embed),
             nn.ReLU(),
-            nn.Linear(4*n_embed,n_embed)
+            nn.Linear(4*n_embed,n_embed),
+            nn.Dropout(dropout_rate)
         )
     
     def forward(self,x):
@@ -38,18 +44,23 @@ class block(nn.Module):
         super().__init__()
         self.sa_head=multi_headAttention(num_heads=4,head_size=head_size)
         self.ffwd=feedforward(n_embed)
+        self.ln1=nn.LayerNorm(n_embed)
+        self.ln2=nn.LayerNorm(n_embed)
     
     def forward(self,x):
-        x=x+self.sa(x)
-        x=x+self.ffwd(x)
+        x=x+self.sa_head(self.ln1(x))
+        x=x+self.ffwd(self.ln2(x))
         return x
 
 class Head(nn.Module):
     def __init__(self,head_size):
         super().__init__()
+        self.value=nn.Linear(n_embed,head_size,bias=False)
         self.key=nn.Linear(n_embed,head_size,bias=False)
         self.query=nn.Linear(n_embed,head_size,bias=False)
         self.register_buffer('tril',torch.tril(torch.ones(block_size,block_size)))
+
+        self.Dropout=nn.Dropout(dropout_rate)
     def forward(self,x):
         B,T,C=x.shape
         k=self.key(x)
@@ -57,6 +68,7 @@ class Head(nn.Module):
         wei=q @ k.transpose(-2,-1) * (k.size(-1))**-0.5
         wei=wei.masked_fill(self.tril[:T,:T]==0,float('-inf'))
         wei=F.softmax(wei,dim=-1)
+        wei=self.Dropout(wei)
         v=self.value(x)
         out=wei @ v
         return out
@@ -66,20 +78,18 @@ class bigramModel(nn.Module):
         super().__init__()
         self.token_embedding_table=nn.Embedding(vocab_size,n_embed)
         self.position_embedding_table=nn.Embedding(block_size,n_embed)
-        self.blocks=nn.sequential(
-            block(n_embed,head_size=n_embed//4),
-            block(n_embed,head_size=n_embed//4),
-            block(n_embed,head_size=n_embed//4),
-        )
+        self.lm_head = nn.Linear(n_embed,  vocab_size)
+        self.blocks=nn.Sequential(*[block(n_embed,head_size=n_embed//n_head) for _ in range(n_layer)])
+        self.ln_f=nn.LayerNorm(n_embed)
+        self.lm_head=nn.Linear(n_embed,vocab_size)
         
-    
+     
     def forward(self,idx,targets=None):
         B,T=idx.shape
         tok_embed=self.token_embedding_table(idx)
         pos_embed=self.position_embedding_table(torch.arange(T,device=device))
         x=tok_embed + pos_embed
-        x=self.sa_head(x)
-        x=self.ffwd(x)
+        x=self.blocks(x)
         logits=self.lm_head(x)
         if targets is None:
             loss=None

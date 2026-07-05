@@ -4,8 +4,8 @@ from attention.multi_head.Multihead_attention import bigramModel,random
 
 m=bigramModel()
 
-optimizer=torch.optim.AdamW(m.parameters(),lr=1e-3)
-batch_size=32
+optimizer=torch.optim.AdamW(m.parameters(),lr=3e-4)
+batch_size=64
 eval_iters = 200
 eval_interval = 500
 
@@ -33,6 +33,7 @@ for steps in range(5000):
       if steps % eval_interval == 0:
           losses = estimate_loss()
           print(f"step {steps}: train  loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
+
 
 print("Generating text after training:",random())
     

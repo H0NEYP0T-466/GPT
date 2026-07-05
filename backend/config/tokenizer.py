@@ -28,8 +28,8 @@ train_data=finalData[:n]
 test_data=finalData[n:]
 
 torch.manual_seed(1337)
-batch_size=4
-context_window=8
+batch_size=64
+context_window=256
 train_data[:context_window+1]
 
 def getbatch(split):
