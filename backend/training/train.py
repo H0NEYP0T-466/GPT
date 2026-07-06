@@ -3,7 +3,8 @@ from config.tokenizer import getbatch, vocab_size,xb,yb
 from attention.multi_head.Multihead_attention import bigramModel,random
 import os
 
-m=bigramModel()
+device='cuda' if torch.cuda.is_available() else 'cpu'
+m=bigramModel().to(device)
 
 optimizer=torch.optim.AdamW(m.parameters(),lr=3e-4)
 batch_size=64

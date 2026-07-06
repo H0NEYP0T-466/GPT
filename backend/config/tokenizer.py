@@ -2,6 +2,8 @@ from .preprocessing import clean
 from pathlib import Path
 import torch
 
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+
 path=Path(__file__).parent.parent / "dataset/input.txt"
 with open(path, "r") as f:
         dataset=f.read()
@@ -37,7 +39,7 @@ def getbatch(split):
     ix=torch.randint(len(data)-context_window,(batch_size,))
     x=torch.stack([data[i:i+context_window] for i in ix])
     y=torch.stack([data[i+1:i+context_window+1] for i in ix])
-    return x,y
+    return x.to(device), y.to(device)
 
 xb,yb=getbatch("train")
 

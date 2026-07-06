@@ -112,7 +112,7 @@ class bigramModel(nn.Module):
 model=bigramModel()
 m = model.to(device)
 
-idx=torch.zeros((1,1),dtype=torch.long)
+idx=torch.zeros((1,1),dtype=torch.long,device=device)
 
 print("---"*10)
 def random():
