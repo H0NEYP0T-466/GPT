@@ -1,6 +1,6 @@
 import torch
 from config.tokenizer import getbatch, vocab_size,xb,yb
-from attention.multi_head.Multihead_attention import bigramModel,random
+from attention.multi_head.Multihead_attention import bigramModel
 import os
 
 device='cuda' if torch.cuda.is_available() else 'cpu'
@@ -37,8 +37,6 @@ for steps in range(2500):
           print(f"step {steps}: train  loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
 
 
-
-print("Generating text after training:", random())
 print("saving model after training")
 
 save_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "model")
