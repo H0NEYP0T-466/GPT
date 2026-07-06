@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/H0NEYP0T-466/GPT/discussions
+    about: Ask questions and share ideas here.
+  - name: Security Reporting
+    url: https://github.com/H0NEYP0T-466/GPT/security/advisories/new
+    about: Report security vulnerabilities privately.
+  - name: Q&A
+    url: https://github.com/H0NEYP0T-466/GPT/discussions/categories/q-a
+    about: Browse existing questions or ask a new one.
