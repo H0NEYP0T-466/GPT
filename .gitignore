@@ -12,6 +12,7 @@ dist
 dist-ssr
 CLAUDE.md
 claude.md
+.mimocode/
 *.local
 
 # Editor directories and files

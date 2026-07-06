@@ -1,5 +1,5 @@
 import torch
-from config.tokenizer import getbatch, vocab_size,xb,yb
+from config.tokenizer import getbatch, vocab_size
 from attention.multi_head.Multihead_attention import bigramModel
 import os
 
