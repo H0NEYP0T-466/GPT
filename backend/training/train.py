@@ -25,7 +25,7 @@ def estimate_loss():
     m.train()
     return out
 
-for steps in range(5000):
+for steps in range(2500):
       xb, yb = getbatch("train")
       logits, loss = m.forward(xb,yb)
       optimizer.zero_grad(set_to_none  =True)
