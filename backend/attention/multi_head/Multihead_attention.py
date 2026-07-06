@@ -116,7 +116,7 @@ idx=torch.zeros((1,1),dtype=torch.long)
 
 print("---"*10)
 def random():
-    return(decoder(m.generate(idx,max_new_tokens=1000)[0].tolist()))
+    return(decoder(m.generate(idx,max_new_tokens=10000)[0].tolist()))
 
 
 print(random())

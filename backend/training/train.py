@@ -1,6 +1,7 @@
 import torch
 from config.tokenizer import getbatch, vocab_size,xb,yb
 from attention.multi_head.Multihead_attention import bigramModel,random
+import os
 
 m=bigramModel()
 
@@ -35,5 +36,23 @@ for steps in range(5000):
           print(f"step {steps}: train  loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
 
 
-print("Generating text after training:",random())
+
+print("Generating text after training:", random())
+print("saving model after training")
+
+save_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "model")
+os.makedirs(save_dir, exist_ok=True)
+save_path = os.path.join(save_dir, f"GPT.pt")
+
+torch.save({
+    "model_state": m.state_dict(),
+    "optimizer_state": optimizer.state_dict(),
+    "vocab_size": vocab_size,
+    "batch_size": batch_size,
+}, save_path)
+
+print(f"Model saved to: {save_path}")
+
+
+
     
