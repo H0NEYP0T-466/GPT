@@ -3,11 +3,22 @@ import uvicorn
 import logging
 import os
 from run import load_model, generate
+from fastapi.middleware.cors import CORSMiddleware
+
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-app = FastAPI()
+app=FastAPI(title="GPT API", description="GPT-1", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 _model = None
 
@@ -21,9 +32,9 @@ def get_model():
 
 
 @app.get("/generate")
-def generate_text():
+def generate_text(tokens: int = 500):
     model = get_model()
-    return generate(model, max_new_tokens=500)
+    return generate(model, max_new_tokens=tokens)
 
 
 if __name__ == "__main__":
