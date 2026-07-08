@@ -4,7 +4,7 @@ from config.tokenizer import make_tokenizer
 from attention.multi_head.Multihead_attention import bigramModel
 
 logger = logging.getLogger(__name__)
-device = 'cuda' if torch.cuda.is_available() else 'cpu'
+device = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def load_model(weights_path="model/GPT.pt"):
@@ -27,12 +27,23 @@ def load_model(weights_path="model/GPT.pt"):
     if chars is not None:
         encoder, decoder, _ = make_tokenizer(chars)
     else:
-        logger.warning(
-            "Checkpoint has no 'chars' (saved with an older train.py). "
-            "Falling back to the current dataset tokenizer — this will "
-            "mis-tokenize if the dataset since changed. Re-train/save to fix."
-        )
-        from config.tokenizer import encoder, decoder
+        from config.tokenizer import vocab_size as current_vocab_size
+
+        if current_vocab_size == model_vocab_size:
+            from config.tokenizer import encoder, decoder
+
+            logger.warning(
+                "Checkpoint has no 'chars'. Using current dataset tokenizer "
+                "(vocab_size matches, so it is safe). Re-save checkpoint to "
+                "include 'chars' for full portability."
+            )
+        else:
+            raise ValueError(
+                f"Checkpoint vocab_size ({model_vocab_size}) does not match "
+                f"current dataset vocab_size ({current_vocab_size}), and "
+                "checkpoint has no 'chars' key. Cannot reconstruct tokenizer. "
+                "Re-train the model or re-save checkpoint with 'chars' included."
+            )
 
     m._encoder = encoder
     m._decoder = decoder
@@ -50,7 +61,7 @@ def generate(m, prompt="", max_new_tokens=500, temperature=0.8):
 
     with torch.no_grad():
         for _ in range(max_new_tokens):
-            idx_cond = idx[:, -256:]
+            idx_cond = idx[:, -m.block_size :]
             logits, _ = m(idx_cond)
             logits = logits[:, -1, :] / temperature
             probs = torch.softmax(logits, dim=-1)
