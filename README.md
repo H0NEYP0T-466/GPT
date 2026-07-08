@@ -29,6 +29,8 @@
 
 A from-scratch implementation of a GPT-style (Generative Pre-trained Transformer) language model, featuring a FastAPI backend for text generation and a React + Vite frontend. Implements bigram, single-head attention, and multi-head attention variants of the transformer architecture, trained on a custom text corpus.
 
+![Architecture Diagram](./architecture/Gemini_Generated_Image_k09xbuk09xbuk09x.png)
+
 ---
 
 ## 🔗 Links

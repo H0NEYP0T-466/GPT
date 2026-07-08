@@ -1,7 +1,6 @@
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
-from config.tokenizer import vocab_size
 
 n_embed = 384
 n_head = 6
@@ -76,8 +75,9 @@ class Head(nn.Module):
 
 
 class bigramModel(nn.Module):
-    def __init__(self):
+    def __init__(self, vocab_size):
         super().__init__()
+        self.vocab_size = vocab_size
         self.token_embedding_table = nn.Embedding(vocab_size, n_embed)
         self.position_embedding_table = nn.Embedding(block_size, n_embed)
         self.blocks = nn.Sequential(*[block(n_embed, head_size=n_embed // n_head) for _ in range(n_layer)])
