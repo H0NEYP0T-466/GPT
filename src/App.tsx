@@ -6,6 +6,8 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [tokensInput, setTokensInput] = useState<string>("500")
+  const [prompt, setPrompt] = useState("")
+  const [temperature, setTemperature] = useState(0.8)
 
   const handleGenerate = async () => {
     setLoading(true)
@@ -13,11 +15,15 @@ function App() {
     setResponse(null)
     const tokens = Math.max(1, parseInt(tokensInput) || 500)
     try {
-      const res = await fetch(`http://localhost:8010/generate?tokens=${tokens}`)
+      const params = new URLSearchParams({
+        tokens: String(tokens),
+        prompt,
+        temperature: String(temperature),
+      })
+      const res = await fetch(`http://localhost:8010/generate?${params}`)
       if (!res.ok) throw new Error(`Server error: ${res.status}`)
-      const text = await res.text()
-      // Convert literal \n to actual newlines
-      const formatted = text.replace(/\\n/g, '\n')
+      const data = await res.json()
+      const formatted = data.text.replace(/\\n/g, '\n')
       setResponse(formatted)
     } catch (err: any) {
       setError(err.message || 'Failed to generate')
@@ -51,25 +57,57 @@ function App() {
         <section className="hero">
           <h1 className="hero-title">Generate Text</h1>
           <p className="hero-subtitle">
-            Click the button below to generate text from your custom GPT model.
+            Provide a prompt and the model will continue from it.
           </p>
         </section>
 
         <section className="controls-section">
-          <div className="tokens-input-group">
-            <label className="tokens-label" htmlFor="tokens-input">
-              Max Tokens
+          <div className="prompt-input-group">
+            <label className="prompt-label" htmlFor="prompt-input">
+              Prompt
             </label>
-            <input
-              id="tokens-input"
-              type="number"
-              className="tokens-input"
-              value={tokensInput}
-              onChange={(e) => setTokensInput(e.target.value)}
-              min="1"
-              max="4096"
-              placeholder="500"
+            <textarea
+              id="prompt-input"
+              className="prompt-input"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Enter a prompt to start generation from..."
+              rows={4}
             />
+          </div>
+
+          <div className="bottom-controls">
+            <div className="tokens-input-group">
+              <label className="tokens-label" htmlFor="tokens-input">
+                Max Tokens
+              </label>
+              <input
+                id="tokens-input"
+                type="number"
+                className="tokens-input"
+                value={tokensInput}
+                onChange={(e) => setTokensInput(e.target.value)}
+                min="1"
+                max="4096"
+                placeholder="500"
+              />
+            </div>
+
+            <div className="temperature-group">
+              <label className="tokens-label" htmlFor="temperature-input">
+                Temperature: {temperature.toFixed(1)}
+              </label>
+              <input
+                id="temperature-input"
+                type="range"
+                className="temperature-input"
+                value={temperature}
+                onChange={(e) => setTemperature(parseFloat(e.target.value))}
+                min="0.1"
+                max="2.0"
+                step="0.1"
+              />
+            </div>
           </div>
 
           <button

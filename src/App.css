@@ -141,8 +141,59 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
   margin-bottom: 40px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* --- Prompt Input --- */
+.prompt-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.prompt-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--stone-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.prompt-input {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--near-black);
+  background-color: var(--ivory);
+  border: 1px solid var(--border-warm);
+  border-radius: 8px;
+  padding: 12px 16px;
+  width: 100%;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prompt-input:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(201, 100, 66, 0.15);
+}
+
+.prompt-input::placeholder {
+  color: var(--warm-silver);
+}
+
+/* --- Bottom Controls Row --- */
+.bottom-controls {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  justify-content: center;
+  align-items: flex-end;
 }
 
 /* --- Tokens Input --- */
@@ -190,6 +241,52 @@ body {
 
 .tokens-input::placeholder {
   color: var(--warm-silver);
+}
+
+/* --- Temperature Slider --- */
+.temperature-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.temperature-input {
+  width: 140px;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--warm-sand);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.temperature-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  border: 2px solid var(--ivory);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.temperature-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.temperature-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  border: 2px solid var(--ivory);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
 }
 
 .generate-btn {
