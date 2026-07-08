@@ -95,7 +95,7 @@ class bigramModel(nn.Module):
         if targets is None:
             loss = None
         else:
-            loss = F.cross_entropy(logits.view(-1, vocab_size), targets.view(-1))
+            loss = F.cross_entropy(logits.view(-1, self.vocab_size), targets.view(-1))
         return logits, loss
 
     def generate(self, idx, max_new_tokens):

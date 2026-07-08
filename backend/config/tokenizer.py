@@ -12,12 +12,24 @@ chars = clean(dataset)
 vocab_size = len(chars)
 
 
-def encoder(text):
-    return [chars.index(c) for c in text]
+def make_tokenizer(chars_list):
+    """Build (encoder, decoder, vocab_size) from a fixed character list.
+
+    The model is trained over a specific vocabulary, so inference must use
+    the exact same character<->index mapping the model was trained with.
+    """
+    char_to_idx = {ch: i for i, ch in enumerate(chars_list)}
+
+    def encoder(text):
+        return [char_to_idx[c] for c in text]
+
+    def decoder(indices):
+        return ''.join([chars_list[i] for i in indices])
+
+    return encoder, decoder, len(chars_list)
 
 
-def decoder(indices):
-    return ''.join([chars[i] for i in indices])
+encoder, decoder, _ = make_tokenizer(chars)
 
 
 finalData = torch.tensor(encoder(dataset), dtype=torch.long)

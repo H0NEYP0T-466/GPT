@@ -32,9 +32,9 @@ def get_model():
 
 
 @app.get("/generate")
-def generate_text(tokens: int = 500):
+def generate_text(tokens: int = 500, prompt: str = "", temperature: float = 0.8):
     model = get_model()
-    return generate(model, max_new_tokens=tokens)
+    return {"text": generate(model, prompt=prompt, max_new_tokens=tokens, temperature=temperature)}
 
 
 if __name__ == "__main__":

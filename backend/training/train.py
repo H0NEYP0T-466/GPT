@@ -1,5 +1,5 @@
 import torch
-from config.tokenizer import getbatch, vocab_size
+from config.tokenizer import getbatch, vocab_size, chars
 from attention.multi_head.Multihead_attention import bigramModel
 import os
 
@@ -47,6 +47,7 @@ torch.save({
     "model_state": m.state_dict(),
     "optimizer_state": optimizer.state_dict(),
     "vocab_size": vocab_size,
+    "chars": chars,
     "batch_size": batch_size,
 }, save_path)
 
