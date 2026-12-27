@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
-<title id="t">GPT — Transformer from scratch</title><desc id="d">An editorial research diagram of a character stream, causal attention matrix, and next-character generation. Matrix cells and text are illustrative, not model output.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e8f5ed"/><stop offset="1" stop-color="#bcd9ca"/></linearGradient><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#2d5d50" stroke-opacity=".08"/></pattern></defs>
-<rect width="1200" height="360" rx="12" fill="url(#bg)"/><rect width="1200" height="360" rx="12" fill="url(#grid)"/>
-<g font-family="system-ui,Segoe UI,Arial,sans-serif" fill="#173f35"><text x="42" y="67" font-size="65" font-weight="900" letter-spacing="-3">GPT</text><text x="218" y="51" font-size="21" font-weight="750" letter-spacing="3">LANGUAGE MODEL / FROM SCRATCH</text><text x="1148" y="55" text-anchor="end" font-size="17" font-weight="600">CHARACTER-LEVEL GENERATION</text></g>
-<g transform="translate(47 103)" font-family="monospace" font-weight="700">
-<text y="43" font-size="18" fill="#346253">INPUT CHARACTERS</text>
-<g fill="#f7fbf7" stroke="#466f5e" stroke-width="2"><rect x="0" y="60" width="57" height="59" rx="8"/><rect x="65" y="60" width="57" height="59" rx="8"/><rect x="130" y="60" width="57" height="59" rx="8"/><rect x="195" y="60" width="57" height="59" rx="8"/></g>
-<g fill="#173f35" font-size="31" text-anchor="middle"><text x="28" y="100">t</text><text x="93" y="100">e</text><text x="158" y="100">x</text><text x="223" y="100">t</text></g>
-<path d="M20 135h235m-15-10 16 10-16 10" fill="none" stroke="#346253" stroke-width="3"/><text x="0" y="174" fill="#346253" font-size="16">TOKEN + POSITION EMBEDDING</text>
-</g>
-<g transform="translate(406 78)"><rect x="-18" y="2" width="400" height="248" rx="15" fill="#174238"/><text x="182" y="38" fill="#D3F0DC" font-family="system-ui,Arial" text-anchor="middle" font-size="16" letter-spacing="2">CAUSAL SELF-ATTENTION</text>
-<g transform="translate(76 50)" stroke="#5f9f88" stroke-width="1">
-<g fill="#2d6554"><rect width="43" height="43"/><rect x="0" y="46" width="43" height="43"/><rect x="46" y="46" width="43" height="43"/><rect x="0" y="92" width="43" height="43"/><rect x="46" y="92" width="43" height="43"/><rect x="92" y="92" width="43" height="43"/><rect x="0" y="138" width="43" height="43"/><rect x="46" y="138" width="43" height="43"/><rect x="92" y="138" width="43" height="43"/><rect x="138" y="138" width="43" height="43"/></g>
-<g fill="#d8eda1"><rect x="46" y="46" width="43" height="43"/><rect x="0" y="92" width="43" height="43"/><rect x="138" y="138" width="43" height="43"/></g><g fill="#12291f" stroke="#477662"><rect x="46" width="43" height="43"/><rect x="92" width="43" height="43"/><rect x="138" width="43" height="43"/><rect x="92" y="46" width="43" height="43"/><rect x="138" y="46" width="43" height="43"/><rect x="138" y="92" width="43" height="43"/></g></g>
-<g font-family="monospace" font-size="22" fill="#F3F9DA" text-anchor="middle"><rect x="285" y="52" width="68" height="52" rx="7" fill="#2d6554"/><text x="319" y="85">Q</text><rect x="285" y="112" width="68" height="52" rx="7" fill="#2d6554"/><text x="319" y="145">K</text><rect x="285" y="172" width="68" height="52" rx="7" fill="#2d6554"/><text x="319" y="205">V</text></g></g>
-<path d="M791 176h68m-16-12 16 12-16 12" stroke="#38695a" stroke-width="3" fill="none"/>
-<g transform="translate(875 98)" font-family="system-ui,Arial"><text x="0" y="38" font-size="18" font-weight="700" fill="#346253">NEXT CHARACTER</text><rect x="0" y="58" width="266" height="111" rx="11" fill="#fffef5" stroke="#426e59" stroke-width="2"/><text x="19" y="112" font-family="monospace" font-size="37" fill="#174238">text</text><rect x="125" y="81" width="48" height="49" rx="8" fill="#d8eda1"/><text x="149" y="115" font-family="monospace" font-size="34" text-anchor="middle" fill="#174238">?</text><path d="M190 87v37" stroke="#174238" stroke-width="3"/><text x="0" y="205" font-size="16" fill="#346253">BIGRAM • SINGLE HEAD • MULTI-HEAD</text></g>
-<text x="48" y="348" font-family="system-ui,Arial" font-size="13" fill="#346253">ILLUSTRATIVE DATA FLOW  /  PYTORCH + FASTAPI + REACT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+<title id="t">GPT</title><desc id="d">A luminous folded ribbon of text fragments, evoking a language model built from scratch.</desc>
+<defs>
+<radialGradient id="bg" cx=".77" cy=".52" r=".66"><stop stop-color="#203c46"/><stop offset=".62" stop-color="#10242f"/><stop offset="1" stop-color="#081219"/></radialGradient>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87e6c7"/><stop offset=".36" stop-color="#386b70"/><stop offset=".69" stop-color="#173a51"/><stop offset="1" stop-color="#abe8d5"/></linearGradient>
+<linearGradient id="fold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d1ffe5"/><stop offset=".5" stop-color="#427f77"/><stop offset="1" stop-color="#204155"/></linearGradient>
+<clipPath id="clip"><rect width="1200" height="300" rx="17"/></clipPath>
+</defs>
+<rect width="1200" height="300" rx="17" fill="url(#bg)"/>
+<g clip-path="url(#clip)"><g transform="translate(93 29) scale(.91 .87)">
+<path d="M526 255C700 264 616 157 756 127S992 235 1149 122" stroke="#050b11" stroke-width="91" opacity=".35" fill="none"/>
+<path d="M583 242C701 257 770 182 718 136S688 15 839 20 986 104 911 151 925 278 1115 258L1156 205C986 229 963 178 1000 144S1080 29 907 -24 615 -3 641 108 715 191 583 183Z" fill="url(#r)" stroke="#a2ead8" stroke-opacity=".6" stroke-width="1.5"/>
+<path d="M583 242C700 253 771 186 718 136L641 108C655 153 716 192 583 183Z" fill="url(#fold)" stroke="#b7e9d5"/>
+<path d="M911 151C884 170 894 216 960 244L1019 208C961 193 974 165 1000 144Z" fill="#142d3a" stroke="#6ba39b"/>
+<path d="M583 216C703 228 736 188 692 142M682 75C698 13 841 14 924 58M956 66C994 101 974 136 947 151M928 230C975 261 1074 250 1120 229" fill="none" stroke="#d0f8df" stroke-opacity=".72" stroke-width="1.4" stroke-dasharray="7 9"/>
+<g fill="#102b36" font-family="monospace" font-size="24" font-weight="bold" opacity=".9">
+<text x="608" y="229" transform="rotate(-10 608 229)">a</text><text x="792" y="58" transform="rotate(6 792 58)">dream</text><text x="922" y="92" transform="rotate(36 922 92)">of</text><text x="1020" y="240" transform="rotate(-6 1020 240)">words</text></g>
+<g fill="#abffda"><circle cx="587" cy="183" r="3"/><circle cx="1019" cy="208" r="2.5"/><circle cx="999" cy="38" r="2"/><circle cx="1102" cy="105" r="2"/><circle cx="1084" cy="151" r="1.4"/><circle cx="765" cy="255" r="2"/><circle cx="827" cy="206" r="1.5"/></g>
+</g></g>
+<text x="66" y="176" fill="#e8fff5" font-family="Arial,sans-serif" font-weight="800" font-size="120" letter-spacing="-5">GPT</text>
+<text x="73" y="222" fill="#a7d5ce" font-family="Arial,sans-serif" font-size="29">A transformer from scratch</text>
 </svg>
