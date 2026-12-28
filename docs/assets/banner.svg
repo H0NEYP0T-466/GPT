@@ -1,22 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
-<title id="t">GPT</title><desc id="d">A luminous folded ribbon of text fragments, evoking a language model built from scratch.</desc>
-<defs>
-<radialGradient id="bg" cx=".77" cy=".52" r=".66"><stop stop-color="#203c46"/><stop offset=".62" stop-color="#10242f"/><stop offset="1" stop-color="#081219"/></radialGradient>
-<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87e6c7"/><stop offset=".36" stop-color="#386b70"/><stop offset=".69" stop-color="#173a51"/><stop offset="1" stop-color="#abe8d5"/></linearGradient>
-<linearGradient id="fold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d1ffe5"/><stop offset=".5" stop-color="#427f77"/><stop offset="1" stop-color="#204155"/></linearGradient>
-<clipPath id="clip"><rect width="1200" height="300" rx="17"/></clipPath>
-</defs>
-<rect width="1200" height="300" rx="17" fill="url(#bg)"/>
-<g clip-path="url(#clip)"><g transform="translate(93 29) scale(.91 .87)">
-<path d="M526 255C700 264 616 157 756 127S992 235 1149 122" stroke="#050b11" stroke-width="91" opacity=".35" fill="none"/>
-<path d="M583 242C701 257 770 182 718 136S688 15 839 20 986 104 911 151 925 278 1115 258L1156 205C986 229 963 178 1000 144S1080 29 907 -24 615 -3 641 108 715 191 583 183Z" fill="url(#r)" stroke="#a2ead8" stroke-opacity=".6" stroke-width="1.5"/>
-<path d="M583 242C700 253 771 186 718 136L641 108C655 153 716 192 583 183Z" fill="url(#fold)" stroke="#b7e9d5"/>
-<path d="M911 151C884 170 894 216 960 244L1019 208C961 193 974 165 1000 144Z" fill="#142d3a" stroke="#6ba39b"/>
-<path d="M583 216C703 228 736 188 692 142M682 75C698 13 841 14 924 58M956 66C994 101 974 136 947 151M928 230C975 261 1074 250 1120 229" fill="none" stroke="#d0f8df" stroke-opacity=".72" stroke-width="1.4" stroke-dasharray="7 9"/>
-<g fill="#102b36" font-family="monospace" font-size="24" font-weight="bold" opacity=".9">
-<text x="608" y="229" transform="rotate(-10 608 229)">a</text><text x="792" y="58" transform="rotate(6 792 58)">dream</text><text x="922" y="92" transform="rotate(36 922 92)">of</text><text x="1020" y="240" transform="rotate(-6 1020 240)">words</text></g>
-<g fill="#abffda"><circle cx="587" cy="183" r="3"/><circle cx="1019" cy="208" r="2.5"/><circle cx="999" cy="38" r="2"/><circle cx="1102" cy="105" r="2"/><circle cx="1084" cy="151" r="1.4"/><circle cx="765" cy="255" r="2"/><circle cx="827" cy="206" r="1.5"/></g>
-</g></g>
-<text x="66" y="176" fill="#e8fff5" font-family="Arial,sans-serif" font-weight="800" font-size="120" letter-spacing="-5">GPT</text>
-<text x="73" y="222" fill="#a7d5ce" font-family="Arial,sans-serif" font-size="29">A transformer from scratch</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">GPT</title>
+  <desc id="d">Character-level generation. The prefix ca can continue as cat, car or can.</desc>
+  <path fill="#f7f3e7" d="M0 0h1200v300H0z"/>
+  <text x="47" y="160" font-family="Arial, sans-serif" font-size="147" font-weight="bold" letter-spacing="-9" fill="#242638">GPT</text>
+  <text x="55" y="224" font-family="Arial, sans-serif" font-size="34" fill="#242638">Character-level text generation</text>
+  <path stroke="#aba9a6" stroke-width="5" fill="none" d="M869 150C950 150 955 58 1030 58M869 150C950 150 955 242 1030 242"/>
+  <path stroke="#db482c" stroke-width="7" d="M860 150h184"/>
+  <path fill="#242638" d="M617 91h114v118H617zM750 91h114v118H750z"/>
+  <g font-family="monospace" font-size="89" text-anchor="middle" fill="#fff">
+    <text x="674" y="174">c</text><text x="807" y="174">a</text>
+    <circle cx="1062" cy="150" r="44" fill="#db482c"/>
+    <text x="1062" y="171" font-size="65">t</text>
+    <g font-size="58" fill="#575867">
+      <text x="1062" y="73">r</text><text x="1062" y="256">n</text>
+    </g>
+  </g>
 </svg>
